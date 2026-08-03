@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: finpilot-postgres
+    environment:
+      POSTGRES_DB: finpilot
+      POSTGRES_USER: finpilot
+      POSTGRES_PASSWORD: finpilot_dev_password
+      POSTGRES_HOST_AUTH_METHOD: md5
+      POSTGRES_INITDB_ARGS: "--auth-host=md5"
+    ports:
+      # Mapped to 5433 on the host, not 5432: this machine has a native Windows
+      # Postgres service already bound to 5432 (confirmed via `tasklist`), which
+      # was silently intercepting every host->container connection attempt and
+      # causing "password authentication failed" (the native instance has no
+      # `finpilot` user). 5433 avoids the conflict entirely.
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: finpilot-redis
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: finpilot-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+volumes:
+  postgres_data:
