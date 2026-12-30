@@ -4,10 +4,10 @@
 
 ### Your AI-Powered Personal Financial Intelligence Platform
 
-[![Status](https://img.shields.io/badge/status-early--build-orange)](#-status)
+[![Status](https://img.shields.io/badge/status-planning-orange)](#-status)
 [![License](https://img.shields.io/badge/license-TBD-lightgrey)](#)
-[![Frontend](https://img.shields.io/badge/frontend-Next.js%20%7C%20TypeScript-000000?logo=nextdotjs)](#-tech-stack)
-[![Backend](https://img.shields.io/badge/backend-Java%2021%20%7C%20Spring%20Boot-6DB33F?logo=springboot&logoColor=white)](#-tech-stack)
+[![Frontend](https://img.shields.io/badge/frontend-React-20232A?logo=react)](#-tech-stack)
+[![Backend](https://img.shields.io/badge/backend-Python-3776AB?logo=python&logoColor=white)](#-tech-stack)
 [![AI](https://img.shields.io/badge/AI-Python%20%7C%20FastAPI%20%7C%20LangGraph-3776AB?logo=python&logoColor=white)](#-tech-stack)
 [![Database](https://img.shields.io/badge/database-PostgreSQL-4169E1?logo=postgresql&logoColor=white)](#-tech-stack)
 
@@ -23,46 +23,43 @@ never invents figures.
 
 ## 📚 Documentation
 
-The product is specified across five companion documents (not yet all
-present in this repo as files, but referenced throughout the codebase and
-commit history by ID):
+The following documents describe the product and planned implementation. They are maintained separately from this checkout.
 
 | Doc | Contents |
 |---|---|
-| `00_Feature_Inventory` *(+ v2 addendum)* | 501 features across 35 modules — the source of truth for every Feature ID (`AUTH-*`, `EXP-*`, `AI-*`, etc.) |
+| `00_Feature_Inventory` *(+ v2 addendum)* | 35 modules (501 features reported, 415 in the module totals pending reconciliation) — the source of truth for every Feature ID (`AUTH-*`, `EXP-*`, `AI-*`, etc.) |
 | `01_PRD` *(+ Enterprise Addendum)* | Vision, personas, scope, functional/non-functional requirements, business rules, KPIs, release/compliance/governance strategy |
 | `02_Product_Backlog` | Epics broken into tickets with business flows, rules, edge cases, and acceptance criteria |
 | `03_AI_Design_Document` | Multi-agent AI architecture (Planner, Retrieval, Calculation, Coaching, Reflection, Compliance, Risk, Recommendation agents), RAG pipeline, guardrails |
 | `04_UX_Documentation` / `05_Testing_Documentation` | Screen specs and test plans |
 
 > 🔎 **Tip:** Every feature, ticket, and screen traces back to a Feature
-> Inventory ID. Grep the codebase for an ID (e.g. `FPROF-001`) to find
-> everything related to that feature across docs, backend, and frontend.
+> Inventory ID. Use that ID (e.g. `FPROF-001`) in the corresponding backend, frontend, and test work.
 
 ---
 
 ## 🗂️ Repository layout
 
 ```
-backend/        Spring Boot (Java) — core domain, deterministic calculations, auth, consent
-frontend/       Next.js (TypeScript) — web/mobile-web client
+backend/        Python — core domain, deterministic calculations, auth, consent
+frontend/       React — web/mobile-web client
 ai-service/     Python + FastAPI + LangGraph — multi-agent AI coaching layer
 infra/          Docker Compose, database init, environment templates
-prototype/      Standalone JSX showcase prototype (not part of the production build)
 ```
 
-> ⚠️ Not all of the above directories exist yet — they are being built out
-> epic-by-epic, starting with **Epic 1: Financial Onboarding & Aggregation**.
+This layout is planned for the rebuild. The directories have yet to be created.
 
 ---
 
 ## 🛠️ Tech stack
 
+Python and React are the chosen technologies. The remaining tools are proposed for the rebuild.
+
 <table>
 <tr><td valign="top">
 
 **Frontend**
-- Next.js (App Router)
+- React
 - TypeScript
 - Tailwind CSS
 - shadcn/ui
@@ -74,12 +71,10 @@ prototype/      Standalone JSX showcase prototype (not part of the production bu
 </td><td valign="top">
 
 **Backend**
-- Java 21
-- Spring Boot 3
-- Spring Security
-- Spring Data JPA / Hibernate
+- Python
+- FastAPI
 - JWT + OAuth2
-- PostgreSQL (Flyway migrations)
+- PostgreSQL
 - Redis
 
 </td><td valign="top">
@@ -125,9 +120,9 @@ prototype/      Standalone JSX showcase prototype (not part of the production bu
 
 ---
 
-## 🎨 `/prototype`
+## 🎨 Prototype history
 
-Two standalone React files used for early UX/product exploration, wrapped in
+Two standalone React files were used for early UX/product exploration, wrapped in
 a minimal Vite build:
 
 - `prototype/finpilot-prototype-v3.jsx` — the **consumer app** (onboarding →
@@ -136,11 +131,11 @@ a minimal Vite build:
 - `prototype/finpilot-admin-portal.jsx` — the **staff surface** (AI quality
   gates, incident triage, feature flags, compliance audit)
 
-Together they cover **Wave 1 (Epics 1–5) fully functional**, plus modules
-from Epics 6–9 and the Enterprise Addendum. See
-[`FinPilot_Demo_Guide_and_Coverage_Map.md`](FinPilot_Demo_Guide_and_Coverage_Map.md)
-for the full walkthrough script and the feature-by-feature coverage table
-(implemented ✅ / represented 🔶 / not in scope ⬜ against every Feature ID).
+The prototype explored Wave 1 (Epics 1-5), parts of Epics 6-9, and the Enterprise Addendum. View the historical walkthrough and feature coverage table in Git.
+
+```bash
+git show bc68939:FinPilot_Demo_Guide_and_Coverage_Map.md
+```
 
 <details>
 <summary><strong>What it is / isn't — click to expand</strong></summary>
@@ -155,25 +150,14 @@ It is **not** part of the production build:
 - Data is in-memory only and resets on reload — no real backend,
   persistence, or bank integrations
 
-It exists purely as a design and interaction reference while the real
-Next.js frontend is built out against the actual backend.
+The prototype served as a design reference for the React frontend.
 
 **Not simulated (by design):** real backend/persistence, actual
 Account Aggregator/bank integrations, Document Intelligence & OCR upload
 (M20–24), Knowledge Base (M18), Support surfaces (M31), login/2FA, true
 multi-agent orchestration, and production security.
 
-**Running it locally:**
-```bash
-cd prototype
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # outputs to prototype/dist/
-```
-
-Onboarding OTP is `1234`; use "Skip to demo dashboard" to bypass the flow
-on repeat runs. The AI Coach makes live model calls — on failure it degrades
-gracefully to a "deterministic features still work" state.
+The prototype was removed during the reset. Its original run instructions remain available with `git show bc68939:README.md`.
 
 </details>
 
@@ -181,30 +165,19 @@ gracefully to a "deterministic features still work" state.
 
 ## 🚀 Getting started
 
-Production setup instructions will land here once the backend, frontend,
-and infra scaffolding are in place — starting with **Ticket 1.1: Bank
-Account Linking via Consent Framework**, under Epic 1.
+The workspace has been reset. There is currently no application to install or run. Setup and test commands will be added with the new project files.
 
-**Prerequisites for local development:**
+**Planned prerequisites for local development**
 
 | Requirement | Version |
 |---|---|
-| JDK | 21 |
-| Node.js | 21+ |
+| Python | To be confirmed |
+| Node.js | To be confirmed |
 | Docker Desktop | with WSL2 backend on Windows — for PostgreSQL, Redis, RabbitMQ, and MinIO via Docker Compose |
 
 ---
 
 ## 📍 Status
 
-> 🟠 **Early build (production stack).** Currently scaffolding **Epic 1:
-> Financial Onboarding & Aggregation**, starting with **Ticket 1.1: Bank
-> Account Linking via Consent Framework**.
->
-> 🟢 **Prototype (design reference).** Wave 1 (Epics 1–5) is fully
-> functional in the `/prototype` JSX apps, with modules from Epics 6–9 and
-> the Enterprise Addendum also represented. See the
-> [Demo Guide & Coverage Map](FinPilot_Demo_Guide_and_Coverage_Map.md) for
-> the walkthrough script and per-feature status — this is UX/product
-> validation, not a substitute for the production backend/frontend build.
+**Planning the rebuild.** The first planned epic is **Financial Onboarding & Aggregation**, starting with **Ticket 1.1 - Bank Account Linking via Consent Framework**. Implementation and testing are pending.
 
